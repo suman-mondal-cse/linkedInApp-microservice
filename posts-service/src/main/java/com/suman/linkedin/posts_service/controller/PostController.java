@@ -22,7 +22,7 @@ public class PostController {
 
     @PostMapping
     public ResponseEntity<PostDto> createPost(@RequestBody PostCreateRequestDto postCreateRequestDto, HttpServletRequest httpServletRequest){
-        PostDto createdPost = postsService.createPost(postCreateRequestDto, 1L);
+        PostDto createdPost = postsService.createPost(postCreateRequestDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdPost);
     }
 
