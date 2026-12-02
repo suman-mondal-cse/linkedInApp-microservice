@@ -26,7 +26,7 @@ public class JWTService {
                 .subject(user.getId().toString())
                 .claim("email", user.getEmail())
                 .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + 1000*60*10))
+                .expiration(new Date(System.currentTimeMillis() + 1000*60*60*10*3)) // for 30 mins
                 .signWith(getSecretKey())
                 .compact();
     }

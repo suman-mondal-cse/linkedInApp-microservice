@@ -9,5 +9,5 @@ import java.util.List;
 @FeignClient(name = "connections-service", path = "/connections")
 public interface ConnectionsClient {
     @GetMapping("/core/first-degree")
-    List<PersonDto> getFirstConnections();
+    List<PersonDto> getFirstConnections(Long userId);
 }
